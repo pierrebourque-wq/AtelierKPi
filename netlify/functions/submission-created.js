@@ -7,8 +7,49 @@
 //   GMAIL_USER          adresse Gmail qui envoie l'avis
 //   GMAIL_APP_PASSWORD  mot de passe d'application Google (16 caractères)
 //   NOTIF_TO            adresse qui reçoit l'avis (Proton)
+//   NTFY_TOPIC          sujet ntfy.sh auquel l'iPhone est abonné (notification sur l'écran verrouillé).
+//                       Facultatif : sans lui, pas de notification, le courriel part quand même.
+//                       Le sujet reste caché ici : le dépôt GitHub est public.
 
 const nodemailer = require("nodemailer");
+
+// Notification iPhone par ntfy.sh. Le sujet est public sur ntfy.sh : on n'envoie QUE le nom du client,
+// jamais son courriel, son téléphone ni sa description.
+function construireNotification(payload) {
+  const data = payload.data || {};
+  const formulaire = payload.form_name || data["form-name"] || "demande";
+  const nom = String(data.nom || "client").trim().slice(0, 80);
+  if (formulaire === "commande") {
+    return {
+      titre: "AtelierKpi - Nouvelle commande",
+      corps: `De ${nom} : ${String(data.quantite || "?").slice(0, 80)} - ${String(data.commande || "commande").slice(0, 80)}`,
+    };
+  }
+  return {
+    titre: "AtelierKpi - Nouvelle soumission",
+    corps: `De ${nom}${data.type ? ` (${String(data.type).slice(0, 80)})` : ""}`,
+  };
+}
+
+async function envoyerNtfy(sujet, payload) {
+  const s = String(sujet || "").trim();
+  if (!s) return;
+  const { titre, corps } = construireNotification(payload);
+  try {
+    const r = await fetch(`https://ntfy.sh/${encodeURIComponent(s)}`, {
+      method: "POST",
+      headers: { Title: titre, Priority: "high", Tags: "hammer_and_wrench" },
+      body: corps,
+      signal: AbortSignal.timeout(3000),
+    });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    console.log("Notification ntfy envoyée :", titre);
+  } catch (err) {
+    // Une panne de ntfy ne doit jamais empêcher le courriel d'avis.
+    console.error("Échec de la notification ntfy :", err.message);
+  }
+}
+exports.construireNotification = construireNotification;
 
 // Champs techniques à ne pas mettre dans l'avis
 const IGNORES = new Set(["ip", "user_agent", "referrer", "subject", "form-name", "bot-field"]);
@@ -91,13 +132,18 @@ exports.telechargerPiecesJointes = telechargerPiecesJointes;
 exports.construireAvis = construireAvis;
 
 exports.handler = async (event) => {
-  const { GMAIL_USER, GMAIL_APP_PASSWORD, NOTIF_TO } = process.env;
+  const { GMAIL_USER, GMAIL_APP_PASSWORD, NOTIF_TO, NTFY_TOPIC } = process.env;
+  const { payload } = JSON.parse(event.body || "{}");
+
+  // Notification iPhone lancée EN PARALLÈLE du courriel (pas de délai ajouté), attendue avant chaque return
+  const ntfy = envoyerNtfy(NTFY_TOPIC, payload || {});
+
   if (!GMAIL_USER || !GMAIL_APP_PASSWORD || !NOTIF_TO) {
     console.error("Variables GMAIL_USER, GMAIL_APP_PASSWORD ou NOTIF_TO manquantes : avis non envoyé.");
+    await ntfy;
     return { statusCode: 200, body: "config manquante" };
   }
 
-  const { payload } = JSON.parse(event.body || "{}");
   const avis = construireAvis(payload || {});
 
   const transport = nodemailer.createTransport({
@@ -130,5 +176,6 @@ exports.handler = async (event) => {
       console.error("Échec de l'envoi de l'avis :", err2.message);
     }
   }
+  await ntfy;
   return { statusCode: 200, body: "ok" };
 };
