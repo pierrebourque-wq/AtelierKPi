@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rétro-ingénierie et pièces de remplacement en 3D | AtelierKPi</title>
+<meta name="description" content="Pièce de plastique brisée ou plus fabriquée ? Je la mesure, je la remodélise en 3D et j'imprime une réplique renforcée, à Trois-Rivières. Soumission gratuite en 24 h ouvrables.">
+<link rel="canonical" href="https://atelierkpi.ca/retro-ingenierie/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:site_name" content="AtelierKPi">
+<meta property="og:title" content="Rétro-ingénierie et pièces de remplacement en 3D | AtelierKPi">
+<meta property="og:description" content="Pièce de plastique brisée ou plus fabriquée ? Je la mesure, je la remodélise en 3D et j'imprime une réplique renforcée, à Trois-Rivières.">
+<meta property="og:url" content="https://atelierkpi.ca/retro-ingenierie/">
+<meta property="og:image" content="https://atelierkpi.ca/assets/img/bac-de-porte-de-refrigerateur-original-fissure-a-cote-de-sa-f1848298.webp">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/css/polices.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "Rétro-ingénierie et pièces de remplacement imprimées en 3D",
+      "serviceType": "Rétro-ingénierie",
+      "description": "Mesure d'une pièce brisée ou introuvable, modélisation 3D (CAO) et impression d'une réplique, à l'unité.",
+      "provider": {"@id": "https://atelierkpi.ca/#entreprise"},
+      "areaServed": [{"@type": "City", "name": "Trois-Rivières"}, {"@type": "AdministrativeArea", "name": "Mauricie"}],
+      "url": "https://atelierkpi.ca/retro-ingenierie/"
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://atelierkpi.ca/#entreprise",
+      "name": "AtelierKPi",
+      "url": "https://atelierkpi.ca/",
+      "telephone": "+1-819-415-0848",
+      "email": "info@atelierkpi.ca",
+      "address": {"@type": "PostalAddress", "addressLocality": "Trois-Rivières", "addressRegion": "QC", "addressCountry": "CA"}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://atelierkpi.ca/"},
+        {"@type": "ListItem", "position": 2, "name": "Rétro-ingénierie", "item": "https://atelierkpi.ca/retro-ingenierie/"}
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{--or:#C9A227;--or-clair:#E8D8A6;--filet:rgba(201,162,39,.28);--gris:#7E7A70;--texte:#F2EEE6;--carte:#16171A}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#0B0B0D;color:var(--texte);font-family:'Inter',system-ui,sans-serif;font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.mono{font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.16em}
+.serif{font-family:'Cinzel',serif;font-weight:600;text-transform:uppercase}
+.cadre{max-width:1120px;margin:0 auto;padding:0 28px}
+nav{position:sticky;top:0;z-index:50;background:rgba(11,11,13,.86);backdrop-filter:blur(12px);border-bottom:1px solid rgba(242,238,230,.08)}
+nav .cadre{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:14px;padding-bottom:14px}
+.logo{display:inline-flex;align-items:center;gap:14px}
+.logo .trait{width:1px;height:26px;background:rgba(242,238,230,.16)}
+.logo .a{font-family:'Cinzel',serif;font-weight:600;font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+.logo .k{font-family:'Cinzel',serif;font-weight:600;font-size:20px;letter-spacing:.1em}
+.liens{display:flex;align-items:center;gap:26px}
+.liens a{font-size:11px;color:var(--gris)}
+.liens a:hover{color:var(--or-clair)}
+.bouton{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#0B0B0D;background:var(--or);padding:15px 26px;border-radius:3px}
+.bouton:hover{background:var(--or-clair)}
+.liens .bouton{font-size:11px;padding:9px 16px;color:#0B0B0D}
+.liens .bouton:hover{color:#0B0B0D}
+.fil{font-size:11px;color:var(--gris);padding-top:28px}
+.fil a:hover{color:var(--or-clair)}
+header{padding:56px 0 72px}
+.sur{font-size:11px;color:var(--or);display:block;margin-bottom:18px}
+h1{font-size:clamp(28px,4.2vw,46px);line-height:1.2;letter-spacing:.04em;margin:0 0 28px;max-width:900px}
+.intro{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+.intro p{font-size:17px;margin:0 0 18px}
+.intro .doux{color:var(--gris);font-size:15px}
+section{border-top:1px solid rgba(242,238,230,.06)}
+section .cadre{padding-top:80px;padding-bottom:80px}
+h2{font-size:clamp(22px,3vw,30px);letter-spacing:.07em;margin:0 0 14px}
+.chapeau{color:var(--gris);max-width:680px;margin:0 0 40px}
+.etapes{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px}
+.etape{padding:28px 0 30px;border-top:1px solid var(--filet)}
+.etape .n{font-size:11px;color:var(--or);margin-bottom:10px}
+h3{font-family:'Cinzel',serif;font-weight:600;font-size:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--or-clair);margin:0 0 12px}
+.etape p{margin:0;color:#C9C5BC;font-size:15px}
+.paire{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.paire figure{margin:0;position:relative}
+.paire img{width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid rgba(242,238,230,.1)}
+.paire figcaption{position:absolute;left:10px;bottom:10px;background:rgba(11,11,13,.82);font-size:10.5px;color:var(--or-clair);padding:5px 9px;border-radius:2px}
+.cas{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-bottom:72px}
+.cas:last-child{margin-bottom:0}
+.cas p{color:#C9C5BC;margin:0 0 14px}
+.cas ul{margin:0;padding-left:18px;color:#C9C5BC}
+.cartes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.carte{background:var(--carte);border:1px solid rgba(242,238,230,.09);border-top:2px solid var(--or);border-radius:4px;padding:26px 24px}
+.carte p{margin:0;color:#C9C5BC;font-size:15px}
+details{border-top:1px solid var(--filet);padding:20px 0}
+details:last-of-type{border-bottom:1px solid var(--filet)}
+summary{cursor:pointer;font-family:'Cinzel',serif;font-weight:600;letter-spacing:.06em;font-size:16px;color:var(--or-clair);list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:'IBM Plex Mono',monospace;color:var(--or)}
+details[open] summary::after{content:"–"}
+details p{margin:14px 0 0;color:#C9C5BC;max-width:760px}
+.appel{text-align:center}
+.appel p{color:#C9C5BC;max-width:620px;margin:0 auto 30px}
+.appel .tel{display:block;margin-top:22px;font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--or-clair)}
+footer{border-top:1px solid var(--filet)}
+footer .cadre{padding-top:36px;padding-bottom:36px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:12px;color:var(--gris)}
+footer a:hover{color:var(--or-clair)}
+@media (max-width:860px){
+ .intro,.cas{grid-template-columns:1fr;gap:32px}
+ .etapes,.cartes{grid-template-columns:1fr}
+ .cas .photos{order:-1}
+}
+@media (max-width:760px){
+ .cadre{padding:0 20px}
+ section .cadre{padding-top:56px;padding-bottom:56px}
+ .liens a:not(.bouton){display:none}
+ .liens .bouton{font-size:10.5px;padding:10px 12px;letter-spacing:.08em}
+ header{padding:36px 0 52px}
+ .intro p{font-size:16px}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Menu principal">
+ <div class="cadre">
+  <a class="logo" href="/" aria-label="AtelierKPi, accueil">
+   <svg viewBox="60 40 880 920" width="30" height="30" aria-hidden="true"><g fill="#C9A42B"><polygon points="500,60 692,252 308,252"/><polygon points="262,298 738,298 917,477 83,477"/><polygon points="83,523 917,523 738,702 262,702"/><polygon points="308,748 692,748 500,940"/></g></svg>
+   <span class="trait"></span>
+   <span><span class="a">Atelier</span> <span class="k">KPi</span></span>
+  </a>
+  <div class="liens">
+   <a class="mono" href="/#services">Services</a>
+   <a class="mono" href="/#processus">Processus</a>
+   <a class="mono" href="/#matieres">Matières</a>
+   <a class="mono" href="/catalogue.html">Catalogue</a>
+   <a class="bouton" href="/#devis">Demander une soumission</a>
+  </div>
+ </div>
+</nav>
+
+<main>
+<div class="cadre fil mono"><a href="/">Accueil</a> / Rétro-ingénierie</div>
+
+<header>
+ <div class="cadre">
+  <span class="sur mono">Trois-Rivières · Pièces de remplacement</span>
+  <h1 class="serif">Rétro-ingénierie : je refais la pièce qu'on ne trouve plus</h1>
+  <div class="intro">
+   <div>
+    <p>Un bac de porte de frigo fissuré, une grille de plancher d'un format qui n'existe plus, un clip d'électroménager que le fabricant ne vend plus. Souvent, l'appareil est encore bon : il ne manque qu'une petite pièce de plastique.</p>
+    <p>La rétro-ingénierie, c'est repartir de la pièce existante — ou de ce qu'il en reste — pour en recréer le modèle 3D, puis l'imprimer. Je mesure, je modélise, je corrige le point faible qui l'a fait casser, et je vous remets une réplique qui s'installe comme l'originale.</p>
+    <p class="doux">Un seul artisan, du premier échange à la pièce finie. Vous parlez à la personne qui mesure, modélise et imprime.</p>
+    <a class="bouton" href="/#devis">Demander une soumission</a>
+   </div>
+   <div class="paire">
+    <figure><img src="/assets/img/modele-cao-de-la-piece-de-remplacement-22c5c375.webp" alt="Modèle CAO de la pièce de remplacement" width="560" height="700"><figcaption class="mono">Modèle 3D</figcaption></figure>
+    <figure><img src="/assets/img/piece-de-remplacement-imprimee-en-noir-tenue-en-main-272413e1.webp" alt="Pièce de remplacement imprimée en noir, tenue en main" width="560" height="700" loading="lazy"><figcaption class="mono">Pièce imprimée</figcaption></figure>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section id="etapes" aria-labelledby="t-etapes">
+ <div class="cadre">
+  <span class="sur mono">Comment ça se passe</span>
+  <h2 class="serif" id="t-etapes">De la pièce brisée à la réplique</h2>
+  <p class="chapeau">La plupart des projets commencent par une photo et quelques mesures. Vous n'avez besoin d'aucun fichier ni d'aucune connaissance en 3D.</p>
+  <div class="etapes">
+   <div class="etape"><div class="n mono">Étape 01</div><h3>Vous montrez la pièce</h3><p>Des photos sous plusieurs angles, avec une règle ou un ruban à mesurer à côté. Si la pièce est complexe, vous pouvez aussi me la remettre à l'atelier.</p></div>
+   <div class="etape"><div class="n mono">Étape 02</div><h3>Je fais la soumission</h3><p>Réponse en 24 h ouvrables avec le prix, la matière recommandée et le délai réel. Gratuit, sans engagement.</p></div>
+   <div class="etape"><div class="n mono">Étape 03</div><h3>Je mesure</h3><p>Relevé des cotes au pied à coulisse : diamètres, épaisseurs, positions des clips et des trous. Les parties cassées sont reconstituées d'après la partie intacte.</p></div>
+   <div class="etape"><div class="n mono">Étape 04</div><h3>Je modélise</h3><p>Modèle 3D paramétrique (CAO), avec les jeux d'assemblage nécessaires. Je renforce les zones qui ont cédé. Vous validez un aperçu avant l'impression.</p></div>
+   <div class="etape"><div class="n mono">Étape 05</div><h3>J'imprime et je vérifie</h3><p>Impression dans la matière qui convient à l'usage, nettoyage et contrôle des cotes. Pour un ajustement serré, un essai rapide est imprimé d'abord.</p></div>
+   <div class="etape"><div class="n mono">Étape 06</div><h3>Je garde le fichier</h3><p>Le modèle est conservé : une deuxième pièce se réimprime sans tout reprendre. Le fichier STL ou STEP vous est remis sur demande.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="realisations" aria-labelledby="t-real">
+ <div class="cadre">
+  <span class="sur mono">Réalisations</span>
+  <h2 class="serif" id="t-real">Des pièces refaites pour des gens d'ici</h2>
+  <p class="chapeau">Quelques projets récents, de la pièce d'origine à la réplique installée.</p>
+
+  <article class="cas">
+   <div>
+    <h3>Bac de porte de réfrigérateur</h3>
+    <p>Le bac de porte était fissuré et introuvable chez le fabricant. Toute la difficulté était dans les ancrages latéraux, qui doivent s'enclencher exactement dans la porte.</p>
+    <ul>
+     <li>Relevé des cotes sur l'original fissuré</li>
+     <li>Ancrages vérifiés en superposant l'original et la réplique</li>
+     <li>Réplique imprimée d'une seule pièce</li>
+    </ul>
+   </div>
+   <div class="paire photos">
+    <figure><img src="/assets/img/bac-de-porte-de-refrigerateur-original-fissure-a-cote-de-sa-f1848298.webp" alt="Bac de porte de réfrigérateur original fissuré à côté de sa réplique imprimée en 3D en turquoise" width="560" height="700"><figcaption class="mono">Original · réplique</figcaption></figure>
+    <figure><img src="/assets/img/detail-de-l-ancrage-lateral-original-blanc-et-replique-impri-bafc0f34.webp" alt="Détail de l'ancrage latéral : original blanc et réplique imprimée superposés" width="560" height="700" loading="lazy"><figcaption class="mono">Détail · ancrage</figcaption></figure>
+   </div>
+  </article>
+
+  <article class="cas">
+   <div>
+    <h3>Grilles de plancher sur mesure</h3>
+    <p>Des grilles de métal jaunies ou coupées, au pied de plinthes chauffantes, dans des formats qu'on ne trouve plus en quincaillerie. Chaque grille a été mesurée sur place et remodélisée à sa taille exacte.</p>
+    <ul>
+     <li>Dimensions relevées ouverture par ouverture</li>
+     <li>Grandes grilles imprimées en sections, assemblées à queue d'aronde</li>
+     <li>Couleur choisie pour se fondre au plancher</li>
+    </ul>
+   </div>
+   <div class="paire photos">
+    <figure><img src="/assets/img/ancienne-grille-de-metal-jaunie-au-bas-d-un-mur-en-planches-6cff4a93.webp" alt="Ancienne grille de métal jaunie au bas d'un mur en planches, sur céramique" width="560" height="700" loading="lazy"><figcaption class="mono">Avant</figcaption></figure>
+    <figure><img src="/assets/img/nouvelle-grille-blanche-imprimee-en-3d-au-bas-du-mur-sur-cer-360d6b99.webp" alt="Nouvelle grille blanche imprimée en 3D au bas du mur, sur céramique" width="560" height="700" loading="lazy"><figcaption class="mono">Après</figcaption></figure>
+   </div>
+  </article>
+ </div>
+</section>
+
+<section id="pieces" aria-labelledby="t-pieces">
+ <div class="cadre">
+  <span class="sur mono">Ce qui se refait bien</span>
+  <h2 class="serif" id="t-pieces">Quelles pièces peut-on reproduire ?</h2>
+  <p class="chapeau">L'impression 3D convient très bien aux pièces de plastique de petite et moyenne taille. Voici ce qu'on me demande le plus souvent.</p>
+  <div class="cartes">
+   <div class="carte"><h3>Électroménagers</h3><p>Bacs et balconnets de frigo, boutons, clips, charnières, supports de tablette, couvercles.</p></div>
+   <div class="carte"><h3>Maison</h3><p>Grilles de plancher et de ventilation, guides de porte de douche, embouts, cache-vis, quincaillerie de meuble.</p></div>
+   <div class="carte"><h3>Outils et atelier</h3><p>Supports, gabarits, boîtiers, poignées, pièces d'appareils que le fabricant ne soutient plus.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="questions" aria-labelledby="t-faq">
+ <div class="cadre">
+  <span class="sur mono">Questions fréquentes</span>
+  <h2 class="serif" id="t-faq">Avant de demander une soumission</h2>
+  <details>
+   <summary>Qu'est-ce que je dois envoyer ?</summary>
+   <p>Des photos de la pièce sous plusieurs angles, avec une règle à côté pour l'échelle, et une photo de l'endroit où elle s'installe. Indiquez aussi l'appareil (marque et modèle) si vous l'avez. Le formulaire de soumission accepte jusqu'à 3 fichiers.</p>
+  </details>
+  <details>
+   <summary>Et si la pièce est cassée en morceaux ou perdue ?</summary>
+   <p>Une pièce brisée se mesure quand même : les morceaux et la partie intacte suffisent souvent. Si elle est perdue, je pars des mesures de l'endroit où elle s'installe et, s'il y en a une, de la pièce jumelle (côté gauche et côté droit, par exemple).</p>
+  </details>
+  <details>
+   <summary>Combien ça coûte ?</summary>
+   <p>Le prix dépend du temps de modélisation, de la taille de la pièce et de la matière. La soumission est gratuite et sans engagement : vous connaissez le prix et le délai avant que je commence.</p>
+  </details>
+  <details>
+   <summary>La réplique sera-t-elle aussi solide que l'originale ?</summary>
+   <p>Souvent plus : je renforce la géométrie là où l'originale a cédé et je choisis la matière selon l'usage (PETG pour l'eau et l'extérieur, ABS ou ASA pour la chaleur, filament chargé de carbone pour la rigidité). Je vous dis franchement quand une pièce n'est pas un bon candidat à l'impression 3D.</p>
+  </details>
+  <details>
+   <summary>Quelle taille maximale ?</summary>
+   <p>Une pièce d'un seul morceau tient dans un volume d'environ 25 cm de côté. Au-delà, elle s'imprime en sections assemblées, comme les grandes grilles de plancher.</p>
+  </details>
+  <details>
+   <summary>Je ne suis pas à Trois-Rivières. Est-ce possible ?</summary>
+   <p>Oui. Je travaille surtout avec des gens de la Mauricie, mais les photos, les mesures et la poste suffisent pour bien des pièces. Vous pouvez aussi venir chercher la pièce à l'atelier.</p>
+  </details>
+ </div>
+</section>
+
+<section class="appel" aria-labelledby="t-appel">
+ <div class="cadre">
+  <h2 class="serif" id="t-appel">Une pièce à refaire ?</h2>
+  <p>Envoyez quelques photos et vos mesures. Je vous réponds en 24 h ouvrables avec le prix, la matière recommandée et le délai.</p>
+  <a class="bouton" href="/#devis">Demander une soumission</a>
+  <a class="tel" href="tel:+18194150848">ou appelez au 819-415-0848</a>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="cadre">
+  <span>AtelierKPi · Impression 3D sur mesure et rétro-ingénierie · Trois-Rivières, QC</span>
+  <span><a href="mailto:info@atelierkpi.ca">info@atelierkpi.ca</a> · <a href="tel:+18194150848">819-415-0848</a></span>
+ </div>
+</footer>
+
+</body>
+</html>
